@@ -11,7 +11,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as https from 'https'
 import * as http from 'http'
-import simpleGit from 'simple-git'
+import { simpleGit } from 'simple-git'
 import { safeExec, isValidNpmPackageName, isValidGitUrl } from '@/lib/utils/safe-exec'
 
 // Plugin storage directory

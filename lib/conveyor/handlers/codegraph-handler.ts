@@ -7,7 +7,7 @@
 import { handle } from '@/lib/main/shared'
 import { getRepositoryManager } from '@/lib/repositories'
 import { parseCodeGraph, detectLanguage, type CodeGraphParseOptions } from '@/lib/services/codegraph'
-import simpleGit from 'simple-git'
+import { simpleGit } from 'simple-git'
 
 export const registerCodeGraphHandlers = () => {
   /**

@@ -4,8 +4,8 @@
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `electron` | 37.x | Desktop app framework |
-| `simple-git` | 3.x | Git operations (branch, checkout, worktree, etc.) |
+| `electron` | 43.x | Desktop app framework |
+| `simple-git` | 4.x | Git operations (branch, checkout, worktree, etc.) |
 | `@electron-toolkit/preload` | 3.x | Preload script utilities |
 | `@electron-toolkit/utils` | 4.x | Electron app utilities |
 | `zustand` | 5.x | Lightweight shared UI state store |
@@ -17,8 +17,8 @@ These SDKs are only used when a user enables an AI provider. The core app does n
 | Package | Version | Purpose |
 |---------|---------|---------|
 | `openai` | 6.x | OpenAI and OpenRouter client |
-| `@anthropic-ai/sdk` | 0.50.x | Anthropic client |
-| `@google/generative-ai` | 0.21.x | Gemini client |
+| `@anthropic-ai/sdk` | 0.115.x | Anthropic client |
+| `@google/generative-ai` | 0.24.x | Gemini client |
 
 ### UI (bundled into renderer)
 
@@ -26,7 +26,7 @@ These SDKs are only used when a user enables an AI provider. The core app does n
 |---------|---------|---------|
 | `react` | 19.x | UI framework |
 | `react-dom` | 19.x | React DOM renderer |
-| `lucide-react` | 0.5x | Icon set used in the UI and plugins |
+| `lucide-react` | 1.x | Icon set used in the UI and plugins |
 | `framer-motion` | 12.x | Animations (optional, light usage) |
 
 ### Styling
@@ -47,10 +47,10 @@ These SDKs are only used when a user enables an AI provider. The core app does n
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `electron-vite` | 4.x | Build tool (Vite for Electron) |
+| `electron-vite` | 5.x | Build tool (Vite for Electron) |
 | `electron-builder` | 26.x | App packaging and distribution |
 | `vite` | 7.x | Frontend build tool |
-| `typescript` | 5.x | Type checking |
+| `typescript` | 6.x | Type checking |
 | `@playwright/test` | 1.x | E2E testing |
 
 ### Linting & Formatting
@@ -102,17 +102,26 @@ Ledger App
 
 ## Updating Dependencies
 
+`package-lock.json` is the source of truth. Develop and run CI on Node 24 using `npm ci`. Review dependency changes in a dedicated PR; prefer compatible patch/minor upgrades, and isolate required major-version migrations.
+
 ```bash
-# Check for outdated packages
 npm outdated
-
-# Update all to latest (minor/patch)
-npm update
-
-# Update to latest major versions
-npx npm-check-updates -u
-npm install
+npm audit
+npm audit --omit=dev
+# Apply an explicitly chosen upgrade; then review and commit the lockfile.
+npm install simple-git@^4.3.0
+npm run typecheck
+npm run test:smoke
+npm test
 ```
+
+Inspect advisories and fix availability rather than using `npm audit fix --force` or bulk major updates. Electron is packaged with the app, so don't ignore Electron advisories merely because it is listed in devDependencies. The release check must also package and launch a real unsigned app; a passing renderer build alone is not sufficient.
+
+## December 2026 maintenance baseline
+
+This modernization is stacked on the release-verification and packaged-CI work in [PR #81](https://github.com/peterjthomson/ledger/pull/81), not a replacement for it. Merge #81 first, then review this smaller follow-up. The separate navigation work in [PR #82](https://github.com/peterjthomson/ledger/pull/82) is not included.
+
+The targeted lockfile refresh resolves the critical simple-git and Vite findings, updates Electron within the 43 release series and fixes the Zod advisory without bypassing compatibility checks. The major simple-git upgrade uses its named export across all callers. The 29 December npm audit moved from 58 findings (5 critical, 39 high, 14 moderate) to 8 (0 critical, 1 high, 7 moderate). The remaining high item is tar in the packaging toolchain; electron-builder also pins affected minimatch/semver versions, and npm suggests a major downgrade for the moderate items. Do not blindly override or downgrade build tooling. Revisit upstream fixes and package smoke tests before release. The audit counts are package-tree findings at the time of the check, not demonstrated exploitability.
 
 ## Security Notes
 

@@ -15,12 +15,7 @@ Version control is the heart of software development. The core ledger concept be
 - **Linux (AppImage x64, optional):** [Releases](https://github.com/peterjthomson/ledger/releases) — may require `fuse3` on some distros
 - **Windows (NSIS installer):** Built on a Windows runner; grab the Windows asset from Releases when available
 
-> **macOS first launch:** macOS may warn the app is “damaged” or “from the internet”.
-> Right-click → **Open** (sometimes twice) or:
-> ```bash
-> xattr -cr ~/Downloads/Ledger*.zip
-> ```
-> Then move Ledger to Applications.
+On macOS, download the signed and notarized release from GitHub and move Ledger to Applications. If macOS reports the app is damaged or cannot verify its developer, stop and re-download the verified release; see the [release verification checklist](RELEASE-PROTOCOL.md). Do not remove quarantine attributes to bypass Gatekeeper on downloaded releases.
 
 ## Features
 
@@ -78,6 +73,7 @@ See: [Opinionated Git Behaviors](docs/opinionated-git.md)
 
 - macOS (Apple Silicon)
 - `git` available on PATH
+- For development: Node.js 24 recommended (CI baseline), npm and Python 3 for release checks
 - [GitHub CLI](https://cli.github.com/) (`gh`) — optional, for PR integration
 
 ## Privacy & security
@@ -98,8 +94,8 @@ You can download the source code of Ledger to contribute your ideas or fork Ledg
 git clone https://github.com/peterjthomson/ledger
 cd ledger
 
-# Install dependencies
-npm install
+# Install the committed dependency lockfile
+npm ci
 
 # Start development server
 npm run dev
@@ -110,9 +106,11 @@ npm run dev
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start development with hot reload |
-| `npm run lint` | Run ESLint |
+| `npm run lint` | Check ESLint without editing files |
+| `npm run lint:fix` | Apply ESLint fixes intentionally |
 | `npm run format` | Format code with Prettier |
 | `npm test` | Build and run app regressions and focused Git tests |
+| `npm run test:smoke` | Build and launch against a disposable Git repository |
 | `npm run test:packaged` | Test an existing packaged app; requires `LEDGER_PACKAGED_EXECUTABLE` |
 | `npm run typecheck` | Check all application, shared, configuration, and test TypeScript |
 | `npm run build:mac:arm64` | Build for Apple Silicon |

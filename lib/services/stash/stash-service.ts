@@ -10,7 +10,7 @@
 
 import * as fs from 'fs'
 import * as path from 'path'
-import simpleGit from 'simple-git'
+import { simpleGit } from 'simple-git'
 import { LocalRepositoryContext } from '@/lib/repositories'
 import { StashEntry, StashFile, StashResult, ApplyStashToBranchResult } from './stash-types'
 import { getWorktrees } from '@/lib/services/worktree'
