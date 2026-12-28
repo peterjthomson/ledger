@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Disposable-repository Electron happy-path smoke test; native packaged-runtime verification and release artifact checks.
 - Apple Icon Composer source layers while retaining the existing macOS icon fallback.
 
+### Fixed
+- Native macOS Window menu reopens the main window; window-scoped IPC handlers are registered again on recreation.
+
 ### Changed
 - Check-only lint and explicit lint fixes; reproducible development and release documentation.
 

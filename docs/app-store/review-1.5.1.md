@@ -19,3 +19,7 @@ submissions. Keep MAS entitlements, signing and installation validation separate
 No App Store metadata was edited, no reply sent and no resubmission made during
 this inspection. Do not describe these issues as resolved until the actual MAS
 candidate and support URL have been checked.
+
+## 1.6.1 remediation in progress
+
+A native Window → Show Ledger Window action and shared Dock activation route have been implemented. The direct-build regression closes and reopens a fresh window and verifies its window-scoped IPC handler. This alone does not verify the signed sandboxed MAS package, prior blank launch, upgrade, or support URL. Retest those exact gates before resubmitting.
