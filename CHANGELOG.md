@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-29
+
+### Security
+- Update simple-git to 4.3 and refresh the dependency lockfile, including Electron, Vite and Zod fixes.
+- Preserve the remaining packaging-toolchain advisory review notes rather than forcing incompatible dependency downgrades.
+
+### Added
+- Disposable-repository Electron happy-path smoke test; native packaged-runtime verification and release artifact checks.
+- Apple Icon Composer source layers while retaining the existing macOS icon fallback.
+
+### Changed
+- Check-only lint and explicit lint fixes; reproducible development and release documentation.
+
 ## [1.6.0] - 2026-09-25
 
 ### Added
