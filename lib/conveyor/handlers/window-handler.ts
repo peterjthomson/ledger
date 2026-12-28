@@ -1,5 +1,5 @@
-import { type BrowserWindow, shell, ipcMain } from 'electron'
-import { handle } from '@/lib/main/shared'
+import { type BrowserWindow, shell } from 'electron'
+import { handle, unregisterHandler } from '@/lib/main/shared'
 
 // Track if handlers are registered to prevent duplicates on window recreation
 let handlersRegistered = false
@@ -14,7 +14,7 @@ export const registerWindowHandlers = (window: BrowserWindow) => {
       'web-select-all', 'web-reload', 'web-force-reload', 'web-toggle-devtools',
       'web-actual-size', 'web-zoom-in', 'web-zoom-out', 'web-toggle-fullscreen', 'web-open-url'
     ]
-    channels.forEach(channel => ipcMain.removeHandler(channel))
+    channels.forEach(unregisterHandler)
   }
   handlersRegistered = true
   // Window operations

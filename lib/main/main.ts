@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme } from 'electron'
+import { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme, Menu } from 'electron'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
 import fixPath from 'fix-path'
 import { createAppWindow } from './app'
@@ -66,6 +66,39 @@ const IPC_CHANNELS = [
   'get-theme-mode', 'set-theme-mode', 'get-system-theme', 'get-selected-theme-id',
   'get-custom-theme', 'load-vscode-theme', 'load-built-in-theme', 'clear-custom-theme',
 ]
+
+// Ledger has one main window. The native menu and Dock use the same reopen path.
+function showOrCreateMainWindow(): void {
+  const window = BrowserWindow.getAllWindows()[0]
+  if (!window) {
+    createAppWindow()
+    return
+  }
+  if (window.isMinimized()) window.restore()
+  window.show()
+  window.focus()
+}
+
+function installMacMenu(): void {
+  if (process.platform !== 'darwin') return
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    { role: 'appMenu' },
+    { role: 'fileMenu' },
+    { role: 'editMenu' },
+    { role: 'viewMenu' },
+    {
+      role: 'windowMenu',
+      submenu: [
+        { id: 'reopen-main-window', label: 'Show Ledger Window', accelerator: 'Command+Shift+N', click: showOrCreateMainWindow },
+        { type: 'separator' },
+        { role: 'minimize' },
+        { role: 'zoom' },
+        { role: 'front' },
+      ],
+    },
+    { role: 'help' },
+  ]))
+}
 
 // Fix PATH for macOS when launched from Finder/Dock (not terminal)
 // Without this, git/gh commands may not be found if installed via Homebrew
@@ -843,7 +876,8 @@ app.whenReady().then(() => {
   // Register custom protocol for resources (must be done once before any windows)
   registerResourcesProtocol()
   
-  // Create app window
+  // Install the native menu before creating the first window.
+  installMacMenu()
   createAppWindow()
 
   // Default open or close DevTools by F12 in development
@@ -853,13 +887,7 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  app.on('activate', function () {
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createAppWindow()
-    }
-  })
+  app.on('activate', showOrCreateMainWindow)
 })
 
 // Quit when all windows are closed, except on macOS. There, it's common

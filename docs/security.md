@@ -130,8 +130,10 @@ Calls are gated at the API boundary so unapproved permissions are denied before 
 
 ### Security Testing
 
-Run the validation test suite:
+Run the validation test suite and Git workflow smoke against disposable repositories:
 `npm test -- tests/validation.spec.ts`
+
+Run `npm audit` before release and review any security findings in direct and transitive runtime dependencies. Electron is shipped in the packaged app even when declared under devDependencies. Avoid automatically forcing major upgrades.
 
 Tests cover:
 - NPM package name validation

@@ -11,6 +11,12 @@ export const markChannelRegistered = (channel: string): void => {
   registeredChannels.add(channel)
 }
 
+/** Remove a window-scoped handler from Electron and our registration guard. */
+export const unregisterHandler = (channel: string): void => {
+  ipcMain.removeHandler(channel)
+  registeredChannels.delete(channel)
+}
+
 /**
  * Register a typed IPC handler with schema validation.
  * Skips registration if the channel already has a handler.

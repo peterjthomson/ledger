@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Ledger! This document provides gu
 
 ### Prerequisites
 
-- Node.js 20.19+ (see `package.json`)
+- Node.js 24 recommended (CI baseline; package minimum remains 20.19+)
 - npm 9+
 - macOS for the local Electron and packaging workflow described below
 - [GitHub CLI](https://cli.github.com/) (`gh`) - for PR integration features
@@ -18,8 +18,8 @@ Thank you for your interest in contributing to Ledger! This document provides gu
 git clone https://github.com/peterjthomson/ledger.git
 cd ledger
 
-# Install the dependencies
-npm install
+# Install exactly the committed lockfile
+npm ci
 
 # Start development server
 npm run dev
@@ -69,8 +69,11 @@ Some existing handlers still use `lib/main/git-service.ts` and the legacy `windo
 ### Linting & Formatting
 
 ```bash
-# Run linter
+# Run linter without modification
 npm run lint
+
+# Apply fixes explicitly
+npm run lint:fix
 
 # Format code
 npm run format
@@ -99,6 +102,9 @@ npm run format
 ```bash
 # Build and run app regressions and focused Git tests
 npm test
+
+# Fast happy-path check against a disposable repository
+npm run test:smoke
 
 # Run tests with visible browser
 npm run test:headed
